@@ -77,7 +77,7 @@ def match_openers(openers: list[dict], url: str) -> list[dict]:
         o_s: str | None = opener.get("os")
         if pattern and not re.search(pattern, url):
             continue
-        if o_s and not o_s.lower() == platform:
+        if o_s and o_s.lower() != platform:
             continue
         ret.append(opener)
     return ret
@@ -151,8 +151,8 @@ class OpenUrlCommand(sublime_plugin.TextCommand):
             urls = [self.get_selection(region) for region in self.view.sel()]
         if len(urls) > 1:
             show_menu = False
-        for url in urls:
-            self.handle(url, show_menu)
+        for u in urls:
+            self.handle(u, show_menu)
 
     def handle(self, url: str, show_menu: bool) -> None:
         url = resolve_aliases(url, self.config["aliases"])
@@ -181,7 +181,7 @@ class OpenUrlCommand(sublime_plugin.TextCommand):
                 return
 
         clean_path = remove_trailing_delimiters(url, self.config["trailing_delimiters"])
-        if is_url(clean_path) or clean_path.startswith("http://") or clean_path.startswith("https://"):
+        if is_url(clean_path) or clean_path.startswith(("http://", "https://")):
             self.open_tab(prepend_scheme(clean_path))
             return
 
@@ -313,7 +313,7 @@ class OpenUrlCommand(sublime_plugin.TextCommand):
         """
         searchers = self.config["web_searchers"]
         opts = [f"modify path {term}"]
-        opts += [f'{s["label"]} ({term})' for s in searchers]
+        opts += [f"{s['label']} ({term})" for s in searchers]
         sublime.active_window().show_quick_panel(opts, lambda idx: self.modify_or_search_done(idx, searchers, term))
 
     def modify_or_search_done(self, idx: int, searchers, term: str):
