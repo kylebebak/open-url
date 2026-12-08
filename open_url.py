@@ -284,6 +284,9 @@ class OpenUrlCommand(sublime_plugin.TextCommand):
         """Runs on another thread to avoid blocking main thread."""
 
         def sp(args, kwargs):
+            if isinstance(args, list):
+                # Without a shell, "~" is not expanded by the OS.
+                args = [os.path.expanduser(arg) for arg in args]
             subprocess.check_call(args, **kwargs)
 
         threading.Thread(target=sp, args=(args, kwargs)).start()
