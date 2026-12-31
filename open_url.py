@@ -5,13 +5,14 @@ import re
 import subprocess
 import threading
 import webbrowser
-from typing import TypedDict, cast
+from typing import Any, TypedDict, cast
 from urllib.parse import quote, urlparse
 
-import sublime  # type: ignore
-import sublime_plugin  # type: ignore
+import sublime
+import sublime_plugin
 
-from .url import is_url
+# `open-url` isn't a valid Python package name, so ty can't resolve relative imports
+from .url import is_url  # ty: ignore[import-not-found]
 
 Settings = TypedDict(
     "Settings",
@@ -140,7 +141,7 @@ class OpenUrlCommand(sublime_plugin.TextCommand):
             def on_done(input_url: str):
                 self.handle(input_url, show_menu)
 
-            self.view.window().show_input_panel("Path:", "", on_done, None, None)
+            cast("sublime.Window", self.view.window()).show_input_panel("Path:", "", on_done, None, None)
             return
 
         # Sublime Text has its own open_url command used for things like Help > Documentation
@@ -173,7 +174,7 @@ class OpenUrlCommand(sublime_plugin.TextCommand):
 
             if self.view.file_name() and not u:
                 # open current file if url is empty
-                self.file_action(self.view.file_name(), show_menu, self.view.file_name())
+                self.file_action(cast("str", self.view.file_name()), show_menu, cast("str", self.view.file_name()))
                 return
 
             if os.path.isdir(path):
@@ -228,7 +229,7 @@ class OpenUrlCommand(sublime_plugin.TextCommand):
         return None
 
     def project_path(self):
-        project = self.view.window().project_data()
+        project = cast("dict[str, Any] | None", cast("sublime.Window", self.view.window()).project_data())
         if project is None:
             return None
         try:
@@ -323,7 +324,9 @@ class OpenUrlCommand(sublime_plugin.TextCommand):
         if idx < 0:
             return
         if idx == 0:
-            self.view.window().show_input_panel("URL or path:", term, self.url_search_modified, None, None)
+            cast("sublime.Window", self.view.window()).show_input_panel(
+                "URL or path:", term, self.url_search_modified, None, None
+            )
             return
         idx -= 1
         searcher = searchers[idx]
@@ -346,7 +349,7 @@ class OpenUrlCommand(sublime_plugin.TextCommand):
             self.other_done(0, openers, path)
             return
 
-        opts = [opener.get("label") for opener in openers]
+        opts = [cast("str", opener.get("label")) for opener in openers]
         sublime.active_window().show_quick_panel(opts, lambda idx: self.other_done(idx, openers, path))
 
     def other_done(self, idx, openers, path):
@@ -363,7 +366,7 @@ class OpenUrlCommand(sublime_plugin.TextCommand):
             self.folder_done(0, openers, folder, raw_folder)
             return
 
-        opts = [*[opener.get("label") for opener in openers], "search..."]
+        opts = [*[cast("str", opener.get("label")) for opener in openers], "search..."]
         sublime.active_window().show_quick_panel(opts, lambda idx: self.folder_done(idx, openers, folder, raw_folder))
 
     def folder_done(self, idx: int, openers: list[dict], folder: str, raw_folder: str):
@@ -382,11 +385,11 @@ class OpenUrlCommand(sublime_plugin.TextCommand):
         openers = match_openers(self.config["file_custom_commands"], path)
 
         if not show_menu:
-            self.view.window().open_file(path)
+            cast("sublime.Window", self.view.window()).open_file(path)
             return
 
         sublime.active_window().show_quick_panel(
-            ["edit", *[opener.get("label") for opener in openers], "search..."],
+            ["edit", *[cast("str", opener.get("label")) for opener in openers], "search..."],
             lambda idx: self.file_done(idx, openers, path, raw_path),
         )
 
@@ -394,7 +397,7 @@ class OpenUrlCommand(sublime_plugin.TextCommand):
         if idx < 0:
             return
         if idx == 0:
-            self.view.window().open_file(path)
+            cast("sublime.Window", self.view.window()).open_file(path)
             return
         if idx >= len(openers) + 1:
             self.modify_or_search_action(raw_path)

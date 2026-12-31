@@ -1,7 +1,8 @@
 #!/bin/bash -e
 
 # run from root of repo: `cd .git/hooks && ln -s -f ../../pre-push`
+# run `uv sync` once after cloning, so that `ty` can find Sublime Text stubs in `.venv`
 
 ruff check .
 ruff format --check .
-pyright
+ty check open_url.py url.py

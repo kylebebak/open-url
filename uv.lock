@@ -1,0 +1,27 @@
+version = 1
+revision = 5
+requires-python = ">=3.14"
+
+[[package]]
+name = "open-url"
+version = "0.1.0"
+source = { virtual = "." }
+
+[package.dev-dependencies]
+dev = [
+    { name = "sublime-text-stubs" },
+]
+
+[package.metadata]
+
+[package.metadata.requires-dev]
+dev = [{ name = "sublime-text-stubs", specifier = "==1.4200.*" }]
+
+[[package]]
+name = "sublime-text-stubs"
+version = "1.4200.1"
+source = { registry = "https://pypi.org/simple" }
+sdist = { url = "https://files.pythonhosted.org/packages/6d/86/92629bc9704ca166380ae1463fde809d2b82fc23d4332effad8e50628a44/sublime_text_stubs-1.4200.1.tar.gz", hash = "sha256:d425ed720c1e5303d6e2969c09c0de2f2b879b1e0b182e3863649d1d933e9183", size = 79906, upload-time = "2026-10-17T11:55:07.944Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/ab/04/5f61ce771c77d0444e0e2fd6dc15dbb41c71a8dff75c12670c7cc385f00e/sublime_text_stubs-1.4200.1-py3-none-any.whl", hash = "sha256:d0b3b1f163e29fb505504b71bc6caaa4a644307e1bb883b6317d7ab4aa2951de", size = 37287, upload-time = "2026-10-17T11:55:06.776Z" },
+]
