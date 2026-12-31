@@ -25,8 +25,8 @@
     {
       "label": "google search",
       "url": "http://google.com/search?q=",
-      "encoding": "utf-8"
-    }
+      "encoding": "utf-8",
+    },
   ],
 
   // path transforms
@@ -44,23 +44,23 @@
     {
       "label": "open with default application",
       "os": "osx",
-      "commands": ["open"]
+      "commands": ["open"],
     },
 
     {
       "label": "reveal",
       "os": "windows",
-      "commands": ["explorer", "/select,"]
+      "commands": ["explorer", "/select,"],
     },
     {
       "label": "open with default application",
       "os": "windows",
       "commands": ["start"],
-      "kwargs": { "shell": true }
+      "kwargs": { "shell": true },
     },
 
     { "label": "reveal", "os": "linux", "commands": ["nautilus", "--browser"] },
-    { "label": "open with default application", "os": "linux", "commands": [] }
+    { "label": "open with default application", "os": "linux", "commands": [] },
   ],
 
   // pass folder that matches regex "pattern" to shell commands
@@ -73,7 +73,7 @@
     {
       "label": "open in new window",
       "os": "osx",
-      "commands": ["/usr/local/bin/subl"]
-    }
+      "commands": ["/usr/local/bin/subl"],
+    },
   ],
 }
